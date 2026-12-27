@@ -119,8 +119,8 @@ body {
   animation: blink 4s infinite;
 }
 
-.eye.left { margin-right: 25px; }
-.eye.right { margin-left: 25px; }
+.eye.left { margin-right: 8px; }
+.eye.right { margin-left: 8px; }
 
 @keyframes blink {
   0%, 90%, 100% { transform: scaleY(1); }

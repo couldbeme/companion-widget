@@ -2,7 +2,7 @@
 
 **Your AI companion, floating on your desktop.**
 
-Open source. Hackable. Actually connected to your AI.
+Open source. Hackable. Ready to connect to your AI.
 
 ![Preview](preview.png)
 
@@ -16,7 +16,7 @@ There are plenty of AI avatar services out there. They charge monthly. They requ
 
 - ✅ **Open** — Fully open source, customize everything
 - ✅ **Private** — Your data stays yours (OpenClaw runs local or on your own server)
-- ✅ **Real** — Connected to your actual AI via [OpenClaw](https://github.com/openclaw/openclaw), not a gimmick
+- ✅ **Connectable** — Made for [OpenClaw](https://github.com/openclaw/openclaw), with one hook for any other AI
 
 Your AI companion deserves a face.
 
@@ -106,9 +106,17 @@ const CONFIG = {
 
 ---
 
-## 🔌 It's Connected
+## 🔌 Connect Your AI
 
-This isn't a toy. It's wired into your OpenClaw companion:
+Until you connect an AI, the chat answers with a few built-in replies. Give it a handler to change that:
+
+```javascript
+companion.setMessageHandler(async (text, history) => {
+  return await askYourAI(text);  // your function, returns a string
+});
+```
+
+The face follows what your AI is doing:
 
 ```javascript
 // Your AI does this...          // Companion shows this...
@@ -117,31 +125,15 @@ companion.setActivity('success')     // → 😊 Happy face
 companion.say('Working on it...')    // → 💬 Types message
 ```
 
-Real AI. Real reactions. Real presence.
-
 ---
 
 ## 🚀 Roadmap
 
-### Free & Open Source
 - ✅ Floating companion avatar with mood expressions
 - ✅ Real-time activity reactions
 - ✅ OpenClaw integration
 - 🔜 More expressions & customization options
 - 🔜 Community themes
-
-### Premium — Speech Emotion Recognition
-Powered by [Descriptor.AI](https://descriptor.ai)
-
-Your companion will detect *your* mood from your voice in real-time:
-
-- 😰 Stressed → Companion calms down, speaks softer
-- 😊 Happy → Companion matches your energy  
-- 😴 Tired → Companion keeps it brief
-
-Real-time voice analysis. Real emotional connection.
-
-[Join the waitlist →](https://github.com/couldbeme/companion-widget/issues/1)
 
 ---
 
@@ -167,8 +159,9 @@ Real-time voice analysis. Real emotional connection.
 companion-widget/
 ├── index.html      ← The app
 ├── style.css       ← Look & animations  
-├── companion.js    ← Brain & API
-└── RILEY.md        ← From the companion
+├── companion.js    ← Chat, moods & API
+├── RILEY.md        ← From the companion
+└── LICENSE         ← MIT
 ```
 
 ~50KB. Zero dependencies. Open source.
@@ -200,4 +193,4 @@ companion.setStatus('Working...');
 
 ---
 
-[OpenClaw](https://github.com/openclaw/openclaw) · [GitHub](https://github.com/couldbeme/companion-widget) · MIT License
+[OpenClaw](https://github.com/openclaw/openclaw) · [GitHub](https://github.com/couldbeme/companion-widget) · [MIT License](LICENSE)
